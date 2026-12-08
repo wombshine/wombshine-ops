@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labels</title>
+<style>
+  /* DYMO Large Address labels (99012): 89 x 36 mm, printed landscape. */
+  @page { size: 89mm 36mm; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #000; }
+  .label { width: 89mm; height: 36mm; padding: 2.5mm 3mm; display: flex; gap: 2.5mm; overflow: hidden; page-break-after: always; break-after: page; }
+  .label:last-child { page-break-after: auto; break-after: auto; }
+  .text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .name { font-size: 10.5pt; font-weight: 700; line-height: 1.15; max-height: 2.3em; overflow: hidden; }
+  .bb-label { font-size: 6.5pt; text-transform: uppercase; letter-spacing: .04em; }
+  .bb { font-size: 15pt; font-weight: 800; line-height: 1; }
+  .meta { font-size: 6.5pt; line-height: 1.25; }
+  .batch { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 7.5pt; }
+  .qr { width: 24mm; height: 24mm; align-self: center; flex: none; }
+  .qr svg { width: 100%; height: 100%; }
+  .help { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 34rem; margin: 1rem auto; padding: 0 1rem; }
+  .help button { font-size: 16px; padding: .7rem 1.4rem; border-radius: .6rem; border: 0; background: #171717; color: #fff; }
+  .sheet { display: flex; flex-wrap: wrap; gap: 4mm; justify-content: center; padding: 0 1rem 2rem; }
+  .sheet .label { border: 1px dashed #bbb; border-radius: 2mm; }
+  @media print { .help { display: none; } .sheet { display: block; padding: 0; } .sheet .label { border: 0; border-radius: 0; } }
+</style>
+</head>
+<body>
+<div class="help">
+  {% if labels %}
+  <p><b>{{ labels|length }} label{{ '' if labels|length == 1 else 's' }}.</b> Print to the <b>DYMO LabelWriter</b> with paper size <b>Large Address (99012)</b>, orientation <b>landscape</b>, scale <b>100%</b> and no margins or headers.</p>
+  <p><button onclick="window.print()">Print</button></p>
+  {% else %}
+  <p>No labels to print. Go back to the ops app and pick a batch.</p>
+  {% endif %}
+</div>
+<div class="sheet">
+{% for l in labels %}
+  <div class="label">
+    <div class="text">
+      <div class="name">{{ l.item_name }}</div>
+      <div>
+        <div class="bb-label">Best before</div>
+        <div class="bb">{{ l.best_before_text or "—" }}</div>
+      </div>
+      <div class="meta"><span class="batch">{{ l.batch }}</span>{% if l.made_on_text %} · dated {{ l.made_on_text }}{% endif %}</div>
+    </div>
+    {% if l.qr %}<div class="qr">{{ l.qr }}</div>{% endif %}
+  </div>
+{% endfor %}
+</div>
+</body>
+</html>

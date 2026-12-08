@@ -1,0 +1,33 @@
+# Local development and test bench for wombshine_ops (not used in production).
+#   docker compose -f dev/compose.yaml up -d
+#   dev/bench.sh init         # first time: site "dev", Wombshine model, opening stock
+#   dev/bench.sh test         # run the app's tests
+# The app source is mounted into the bench, so edits are live (bench serve reloads).
+name: wombshine-ops-dev
+x-bench: &bench
+  image: frappe/erpnext:${ERPNEXT_TAG:-v16.62.0}
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+    - ..:/home/frappe/frappe-bench/apps/wombshine_ops
+  depends_on: [db, redis-cache, redis-queue]
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+    command: [--character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --skip-character-set-client-handshake, --skip-innodb-read-only-compressed]
+    volumes: [db:/var/lib/mysql]
+  redis-cache:
+    image: redis:7-alpine
+  redis-queue:
+    image: redis:7-alpine
+  backend:
+    <<: *bench
+    command: [bash, -c, "echo /home/frappe/frappe-bench/apps/wombshine_ops > /home/frappe/frappe-bench/env/lib/python3.14/site-packages/wombshine_ops.pth; cd /home/frappe/frappe-bench/sites && until [ -f dev/site_config.json ]; do sleep 2; done; exec ../env/bin/python -m frappe.utils.bench_helper frappe --site dev serve --port 8000"]
+    ports: ["8000:8000"]
+  worker:
+    <<: *bench
+    command: [bash, -c, "echo /home/frappe/frappe-bench/apps/wombshine_ops > /home/frappe/frappe-bench/env/lib/python3.14/site-packages/wombshine_ops.pth; cd /home/frappe/frappe-bench/sites && until [ -f dev/site_config.json ]; do sleep 2; done; exec ../env/bin/python -m frappe.utils.bench_helper frappe --site dev worker"]
+volumes:
+  sites:
+  db:

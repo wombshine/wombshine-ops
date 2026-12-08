@@ -1,0 +1,11 @@
+*.pyc
+__pycache__/
+*.egg-info/
+node_modules/
+frontend/dist/
+wombshine_ops/public/frontend/
+wombshine_ops/www/ops.html
+.DS_Store
+dev/.secrets
+test-results/
+playwright-report/

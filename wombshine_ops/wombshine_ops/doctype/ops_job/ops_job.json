@@ -1,0 +1,38 @@
+{
+ "actions": [],
+ "autoname": "format:OPS-{YYYY}-{#####}",
+ "creation": "2026-12-08 12:00:00.000000",
+ "description": "One job recorded in the ops app (for example A delivery arrived), with the ERPNext documents it made. Used for Recent and undo.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["job_type", "status", "summary", "column_break_1", "undone_by", "undone_on", "section_documents", "documents"],
+ "fields": [
+  {"fieldname": "job_type", "fieldtype": "Data", "in_list_view": 1, "in_standard_filter": 1, "label": "Job", "read_only": 1, "reqd": 1},
+  {"default": "Done", "fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "in_standard_filter": 1, "label": "Status", "options": "Done\nUndone", "read_only": 1},
+  {"fieldname": "summary", "fieldtype": "Small Text", "in_list_view": 1, "label": "Summary", "read_only": 1},
+  {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+  {"fieldname": "undone_by", "fieldtype": "Link", "label": "Undone by", "options": "User", "read_only": 1},
+  {"fieldname": "undone_on", "fieldtype": "Datetime", "label": "Undone on", "read_only": 1},
+  {"fieldname": "section_documents", "fieldtype": "Section Break", "label": "Documents"},
+  {"fieldname": "documents", "fieldtype": "Table", "label": "Documents", "options": "Ops Job Document", "read_only": 1}
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Wombshine Ops",
+ "name": "Ops Job",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1},
+  {"read": 1, "report": 1, "role": "Stock User"},
+  {"read": 1, "report": 1, "role": "Stock Manager"}
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "summary",
+ "track_changes": 0
+}
